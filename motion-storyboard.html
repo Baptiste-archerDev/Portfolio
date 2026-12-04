@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Étude de cas Motion Design &amp; Storyboard : découpage technique de 14 plans, animations 2.5D sous After Effects et reels vidéo par Baptiste Laffond.">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="After Effects et storyboards : motion design | Baptiste Laffond">
+    <meta property="og:description" content="Étude de cas Motion Design &amp; Storyboard : découpage technique de 14 plans, animations 2.5D sous After Effects et reels vidéo par Baptiste Laffond.">
+    <meta property="og:image" content="https://baptiste-archerdev.github.io/Portfolio/ae-phoenix-parallaxe.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>After Effects et storyboards : motion design | Baptiste Laffond</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="portfolio-style.css">
+    <link rel="stylesheet" href="da-qk.css?v=7">
+    <style>
+        .video-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .video-box {
+            background: #141418;
+            border: 2px solid var(--border);
+            padding: 1rem;
+            box-shadow: 6px 6px 0 var(--accent-primary);
+        }
+        .video-box video {
+            width: 100%;
+            background: #000;
+            display: block;
+        }
+        .video-box.vertical video {
+            aspect-ratio: 9 / 16;
+            max-height: 480px;
+            object-fit: contain;
+        }
+        .video-box.landscape video {
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+        .video-box figcaption {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+            margin-top: 0.75rem;
+        }
+        @media (max-width: 760px) {
+            .video-showcase-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body data-project-charter="Charte Motion Studio (#E03E2D / #7C3AED)">
+    <div class="scroll-progress"></div>
+
+            <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="brand-mark" aria-label="Accueil : Baptiste Laffond">
+                Baptiste Laffond
+                <span class="brand-mark-sub">Millau · Le Puy-en-Velay</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigation principale">
+                <a href="index.html" class="nav-link">← Accueil</a>
+                <a href="index.html#selection" class="nav-link">Sélection</a>
+                <a href="index.html#repertoire" class="nav-link">Répertoire (12)</a>
+                <a href="projets.html" class="nav-link">Catalogue</a>
+                <a href="a-propos.html" class="nav-link">À propos</a>
+                <a href="cv-print.html" target="_blank" class="nav-link">CV</a>
+            </nav>
+
+            <div>
+                <a href="index.html#contact" class="cta-swiss">
+                    <span>Me contacter</span>
+                    <span class="arrow-circle" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="case-hero">
+            <div class="container">
+                <a href="index.html#repertoire" class="case-breadcrumb">← Retour au Dossier 04 · Motion &amp; Storyboard</a>
+
+                <div class="case-header-grid">
+                    <div>
+                        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+                            <span class="pill-badge pink">AFTER EFFECTS &amp; VFX</span>
+                            <span class="pill-badge yellow">STORYBOARD 14 PLANS</span>
+                            <span class="pill-badge green">PARALLAXE 2.5D</span>
+                        </div>
+                        <h1 class="case-title">Motion Design &amp; Storyboard</h1>
+                        <p class="case-lead">
+                            Du premier coup de crayon sur le storyboard de production (14 plans dessinés) jusqu'à l'animation d'images clés, l'espace 3D en parallaxe 2.5D et les reels vidéo sous Adobe After Effects.
+                        </p>
+
+                        <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+                            <a href="Storyboard_UCPV.pdf" target="_blank" rel="noopener" class="btn-primary">Ouvrir le Storyboard PDF ↗</a>
+                            <a href="#videos-motion" class="btn-secondary">Voir les animations &amp; reels ↓</a>
+                        </div>
+                    </div>
+
+                    <dl class="case-meta-notes">
+                        <div class="meta-sticky blue">
+                            <dt>DISCIPLINES</dt>
+                            <dd>Motion Design, Compositing &amp; Storyboarding</dd>
+                        </div>
+                        <div class="meta-sticky pink">
+                            <dt>PRÉ-PRODUCTION</dt>
+                            <dd>Découpage technique 14 plans, cadrage &amp; son</dd>
+                        </div>
+                        <div class="meta-sticky green">
+                            <dt>ANIMATION</dt>
+                            <dd>Parallaxe 2.5D, Vectoriel 2D, Reels 9:16</dd>
+                        </div>
+                        <div class="meta-sticky orange">
+                            <dt>LOGICIELS</dt>
+                            <dd>After Effects, Premiere Pro, Illustrator, InDesign</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="case-banner-frame cover-fit reveal-on-scroll">
+                    <img src="ae-phoenix-parallaxe.png" alt="Composition After Effects Parallaxe Phoenix" class="zoomable-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1 : STORYBOARD 6 PLANCHES -->
+        <section class="case-section">
+            <div class="container">
+                <span class="section-kicker">01 · Pré-production audiovisuelle</span>
+                <h2 class="section-title">Dossier de storyboard UCPV (6 pages · 14 plans)</h2>
+                <p style="max-width:70ch;">
+                    Conception d'un dossier de storyboard structuré en 3 actes avec indication des valeurs de cadre, mouvements de caméra (iPhone Pro 4K, GoPro POV, Drone) et sound design.
+                </p>
+
+                <div class="media-gallery-grid cols-3 reveal-on-scroll">
+                    <figure class="gallery-card"><img src="storyboard-ucpv-p1.png" alt="Storyboard P1" loading="lazy"><figcaption>P.01 : Couverture &amp; structure en 3 actes</figcaption></figure>
+                    <figure class="gallery-card"><img src="storyboard-ucpv-p2.png" alt="Storyboard P2" loading="lazy"><figcaption>P.02 : acte I, l'illusion du défi (Plans 01-04)</figcaption></figure>
+                    <figure class="gallery-card"><img src="storyboard-ucpv-p3.png" alt="Storyboard P3" loading="lazy"><figcaption>P.03 : Tension &amp; rupture (Plans 05-08)</figcaption></figure>
+                    <figure class="gallery-card"><img src="storyboard-ucpv-p4.png" alt="Storyboard P4" loading="lazy"><figcaption>P.04 : Transmission &amp; déclic (Plans 09-12)</figcaption></figure>
+                    <figure class="gallery-card"><img src="storyboard-ucpv-p5.png" alt="Storyboard P5" loading="lazy"><figcaption>P.05 : Dénouement &amp; signature (Plans 13-14)</figcaption></figure>
+                    <figure class="gallery-card"><img src="storyboard-ucpv-p6.png" alt="Storyboard P6" loading="lazy"><figcaption>P.06 : Répartition technique multi-caméras</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2 : AFTER EFFECTS PARALLAXE & VECTORIEL -->
+        <section class="case-section bg-white">
+            <div class="container">
+                <div class="case-row reveal-on-scroll">
+                    <div class="case-text">
+                        <span class="step-number">02 · ESPACE 3D &amp; CAMÉRA VIRTUELLE</span>
+                        <h2>Effet parallaxe 2.5D : phénix et pétales de rose</h2>
+                        <p>
+                            Transformation d'illustrations fixes en une scène cinématographique animée en profondeur (2.5D) sous After Effects. Chaque plan (phœnix en arrière-plan, nuées de pétales à mi-distance et pétales floutés au premier plan) est détouré puis réparti sur l'axe Z avec gestion du flou d'objectif.
+                        </p>
+                    </div>
+                    <figure class="l-frame-media">
+                        <img src="ae-phoenix-parallaxe.png" alt="Parallaxe Phoenix After Effects" loading="lazy">
+                        <figcaption>Composition After Effects « Phoenix &amp; Pétales de rose »</figcaption>
+                    </figure>
+                </div>
+
+                <div class="case-row reverse reveal-on-scroll">
+                    <div class="case-text">
+                        <span class="step-number">03 · ILLUSTRATOR × AFTER EFFECTS</span>
+                        <h2>Animation vectorielle &amp; courbes de vitesse</h2>
+                        <p>
+                            Préparation des calques vectoriels sous Illustrator et animation des courbes de vitesse (<em>Graph Editor / Easy Ease</em>) dans After Effects : anticipation du mouvement, <em>squash &amp; stretch</em> et défilement multi-plans du décor étoilé.
+                        </p>
+                    </div>
+                    <figure class="l-frame-media">
+                        <img src="ae-fusee.png" alt="Animation vectorielle Fusée After Effects" loading="lazy">
+                        <figcaption>Design vectoriel modulaire conçu pour l'animation sur After Effects</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3 : VIDÉOS EN MOUVEMENT & STORYBOARDS PAPIER -->
+        <section class="case-section bg-dark" id="videos-motion">
+            <div class="container">
+                <span class="section-kicker" style="background:#E03E2D; color:#fff;">04 · Vidéos &amp; Reels</span>
+                <h2 class="section-title">Reels 9:16 et storyboards crayonnés</h2>
+
+                <div class="video-showcase-grid reveal-on-scroll">
+                    <figure class="video-box vertical">
+                        <video controls preload="metadata">
+                            <source src="reel1.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>Reel Motion &amp; VFX N°1 : Format vertical 9:16 (Lacoste Goliath)</figcaption>
+                    </figure>
+                    <figure class="video-box vertical">
+                        <video controls preload="metadata">
+                            <source src="reel2.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>Reel Motion &amp; VFX N°2 : Transitions et habillage After Effects</figcaption>
+                    </figure>
+                </div>
+
+                <h3 style="font-family:var(--font-display); font-size:1.4rem; margin:3rem 0 1rem; color:#fff;">
+                    Planches de storyboard crayonnées à la main (Lacoste Goliath)
+                </h3>
+                <div class="media-gallery-grid cols-3 reveal-on-scroll">
+                    <figure class="gallery-card"><img src="storyboard-lacoste-1.jpg" alt="Storyboard papier 1" loading="lazy"><figcaption>Storyboard papier 01 : Cadrages et mise en place</figcaption></figure>
+                    <figure class="gallery-card"><img src="storyboard-lacoste-2.jpg" alt="Storyboard papier 2" loading="lazy"><figcaption>Storyboard papier 02 : Enchaînement des séquences</figcaption></figure>
+                    <figure class="gallery-card"><img src="storyboard-lacoste-3.jpg" alt="Storyboard papier 3" loading="lazy"><figcaption>Storyboard papier 03 : Transitions et VFX prévus</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <div class="next-project-banner">
+            <div>
+                <span class="section-kicker" style="margin-bottom:0.4rem;">Projet suivant</span>
+                <h3>FlèchOptim : application web</h3>
+            </div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                <a href="FlechOptim.html" class="btn-primary">Voir FlèchOptim →</a>
+                <a href="projets.html" class="btn-secondary">Tous les projets</a>
+            </div>
+        </div>
+    </main>
+    <footer class="footer-swiss">
+        <div class="container">
+            <div class="footer-columns-grid">
+                <div class="footer-col">
+                    <div style="display:flex; align-items:center; gap:var(--space-xs); margin-bottom:var(--space-xs);">
+                        <h5 style="margin-bottom:0;">Baptiste Laffond</h5>
+                        <img src="creations/signature_baptiste_red.png" alt="Signature Baptiste" class="baptiste-signature" style="height:26px;">
+                    </div>
+                    <p style="line-height:1.6; max-width:32ch;">
+                        Étudiant en BUT MMI (Métiers du Multimédia et de l'Internet) à l'IUT Clermont-Auvergne, au Puy-en-Velay. Cette formation de trois ans mêle design graphique, communication, développement web et audiovisuel.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h5>Édition &amp; Campagnes</h5>
+                    <ul>
+                        <li><a href="carquois_mag-1.html">Carquois Mag N°1 (20 p.)</a></li>
+                        <li><a href="ucpv.html">UCPV, Le vrai record</a></li>
+                        <li><a href="mag-interface.html">Magazine Interface (700 ex.)</a></li>
+                        <li><a href="lacoste_project.html">Campagne Lacoste Goliath</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Identité &amp; Digital</h5>
+                    <ul>
+                        <li><a href="archers-du-velay.html">Archers du Velay (Charte)</a></li>
+                        <li><a href="hava-archerie.html">Hava Archerie (Branding)</a></li>
+                        <li><a href="FlechOptim.html">FlèchOptim (Outil web)</a></li>
+                        <li><a href="tour-de-france.html">Tour de France (18 affiches)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Réseaux &amp; CV</h5>
+                    <ul>
+                        <li><a href="mailto:laffondbaptiste47@gmail.com">laffondbaptiste47@gmail.com</a></li>
+                        <li><a href="CV_Baptiste_Laffond.pdf" download="CV_Baptiste_Laffond.pdf">Télécharger le CV (PDF)</a></li>
+                        <li><a href="cv-print.html" target="_blank">CV</a></li>
+                        <li><a href="https://www.linkedin.com/in/baptiste-laffond/" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://github.com/Baptiste-archerDev" target="_blank" rel="noopener">GitHub (Baptiste-archerDev)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <span>© 2026 Baptiste Laffond, tous droits réservés</span>
+                <a href="index.html" style="color:var(--ink); font-weight:600;">← Retour à l'accueil</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="portfolio.js?v=3"></script>
+</body>
+
+</html>

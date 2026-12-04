@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Portfolio de Baptiste Laffond, étudiant en 2e année de BUT MMI au Puy-en-Velay. Design graphique, édition imprimée, identité visuelle, motion design et développement web.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Baptiste Laffond : Design graphique, édition et web">
+    <meta property="og:description" content="Édition imprimée, identités visuelles, campagnes 360° et développement web. Portfolio de Baptiste Laffond (BUT MMI Le Puy-en-Velay / Millau).">
+    <meta property="og:image" content="https://baptiste-archerdev.github.io/Portfolio/carquois-mag-p1.png">
+    <meta property="og:url" content="https://baptiste-archerdev.github.io/Portfolio/index.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Baptiste Laffond, Design graphique, édition et typographie</title>
+
+    <!-- Typographie Néo-Grotesque Suisse (Inter Tight), Accent Éditorial (Instrument Serif) & Écriture d'Atelier (Caveat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="portfolio-style.css">
+    <link rel="stylesheet" href="da-qk.css?v=7">
+</head>
+
+<body>
+    <!-- ==========================================================================
+       0. DÉFINITIONS SVG D'ATELIER (FILTRE STICKER VINYLE DIE-CUT & TAMPON ENCREUR)
+       ========================================================================== -->
+    <svg width="0" height="0" style="position:absolute; width:0; height:0; pointer-events:none;" aria-hidden="true">
+        <defs>
+            <!-- Filtre de découpe d'autocollant vinyle blanc (Die-Cut Sticker) pour mascottes & croquis -->
+            <filter id="vinyl-sticker" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">
+                <feMorphology in="SourceAlpha" result="DILATED_WHITE" operator="dilate" radius="3.8"></feMorphology>
+                <feFlood flood-color="#FFFFFF" flood-opacity="1" result="WHITE_FILL"></feFlood>
+                <feComposite in="WHITE_FILL" in2="DILATED_WHITE" operator="in" result="WHITE_BORDER"></feComposite>
+                <feMorphology in="DILATED_WHITE" result="DILATED_BLACK" operator="dilate" radius="1"></feMorphology>
+                <feFlood flood-color="#121214" flood-opacity="0.9" result="BLACK_FILL"></feFlood>
+                <feComposite in="BLACK_FILL" in2="DILATED_BLACK" operator="in" result="OUTER_LINE"></feComposite>
+                <feDropShadow in="OUTER_LINE" dx="3" dy="6" stdDeviation="4" flood-color="#000000" flood-opacity="0.65" result="STICKER_SHADOW"></feDropShadow>
+                <feMerge>
+                    <feMergeNode in="STICKER_SHADOW"></feMergeNode>
+                    <feMergeNode in="OUTER_LINE"></feMergeNode>
+                    <feMergeNode in="WHITE_BORDER"></feMergeNode>
+                    <feMergeNode in="SourceGraphic"></feMergeNode>
+                </feMerge>
+            </filter>
+
+            <!-- Filtre de grain d'encre humide pour tampons de Bon À Tirer (BAT) -->
+            <filter id="stamp-rough" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" result="noise"></feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Lumière d'ambiance unifiante & tactile -->
+    <div class="ambient-layer" aria-hidden="true"></div>
+
+    <!-- ==========================================================================
+       1. NAVIGATION ARCHITECTURALE FLOTTANTE
+       ========================================================================== -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="brand-mark" aria-label="Accueil Baptiste Laffond">
+                Baptiste Laffond
+                <span class="brand-mark-sub">Millau, Le Puy-en-Velay</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigation principale">
+                <a href="#selection" class="nav-link active">Sélection</a>
+                <a href="#repertoire" class="nav-link">Répertoire <span class="nav-link-badge">(12)</span></a>
+                <a href="#illustration" class="nav-link">Illustration &amp; Cartoon</a>
+                <a href="#atelier" class="nav-link">Atelier &amp; Parcours</a>
+                <a href="projets.html" class="nav-link">Catalogue</a>
+                <a href="a-propos.html" class="nav-link">À propos</a>
+                <a href="cv-print.html" target="_blank" class="nav-link">CV</a>
+            </nav>
+
+            <div style="display:flex; align-items:center; gap:var(--space-sm);">
+                <a href="#contact" class="cta-swiss">
+                    <span>Me contacter</span>
+                    <span class="arrow-circle" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                    </span>
+                </a>
+
+                <!-- Bouton Menu Burger Mobile Responsive -->
+                <button class="burger-btn" type="button" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="mobile-drawer">
+                    <span class="burger-box">
+                        <span class="burger-line line-1"></span>
+                        <span class="burger-line line-2"></span>
+                        <span class="burger-line line-3"></span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- TIROIR DE NAVIGATION MOBILE RESPONSIVE -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer-inner">
+            <div class="mobile-drawer-head">
+                <span class="eyebrow eyebrow-accent">Navigation mobile</span>
+                <span class="draw-note rotate-right" style="color:var(--accent-lime); font-size:1.15rem;">« Studio d'atelier »</span>
+            </div>
+            <nav class="mobile-nav-links" aria-label="Navigation mobile">
+                <a href="#selection" class="mobile-nav-link active"><span>Sélection d'atelier</span><span class="mobile-nav-num">01</span></a>
+                <a href="#repertoire" class="mobile-nav-link"><span>Répertoire complet (12)</span><span class="mobile-nav-num">02</span></a>
+                <a href="#illustration" class="mobile-nav-link"><span>Illustration &amp; Cartoon</span><span class="mobile-nav-num">03</span></a>
+                <a href="#atelier" class="mobile-nav-link"><span>Atelier &amp; Parcours</span><span class="mobile-nav-num">04</span></a>
+                <a href="projets.html" class="mobile-nav-link"><span>Catalogue monographique</span><span class="mobile-nav-num">05</span></a>
+                <a href="cv-print.html" target="_blank" class="mobile-nav-link"><span>CV</span><span class="mobile-nav-num">06</span></a>
+            </nav>
+            <div class="mobile-drawer-footer">
+                <a href="mailto:laffondbaptiste47@gmail.com" class="mobile-drawer-contact">
+                    <span>laffondbaptiste47@gmail.com</span>
+                    <span style="color:var(--accent);">Écrire un e-mail ↗</span>
+                </a>
+                <div class="mobile-drawer-meta">
+                    <span>Baptiste Laffond, BUT MMI</span>
+                    <span>Millau / Le Puy-en-Velay</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- ==========================================================================
+           2. HERO SECTION : ASYMÉTRIE MÜLLER-BROCKMANN (7 / 5)
+           ========================================================================== -->
+        <section class="hero-swiss" id="accueil">
+            <!-- Filigrane géométrique : Blason de tir WA concentrique + Courbes topographiques Causses/Velay -->
+            <div class="hero-archery-topo-bg" aria-hidden="true">
+                <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Axes de mire orthogonaux -->
+                    <line x1="300" y1="0" x2="300" y2="600" stroke="#FFFFFF" stroke-width="0.75" stroke-dasharray="4 6"/>
+                    <line x1="0" y1="300" x2="600" y2="300" stroke="#FFFFFF" stroke-width="0.75" stroke-dasharray="4 6"/>
+                    <!-- Cercles concentriques d'un blason de tir à l'arc (Zones 1 à 10 + Mouche X) -->
+                    <circle cx="300" cy="300" r="280" stroke="#FFFFFF" stroke-width="0.8"/>
+                    <circle cx="300" cy="300" r="224" stroke="#FFFFFF" stroke-width="0.8"/>
+                    <circle cx="300" cy="300" r="168" stroke="#FFFFFF" stroke-width="0.9"/>
+                    <circle cx="300" cy="300" r="112" stroke="#B21231" stroke-width="1.2"/>
+                    <circle cx="300" cy="300" r="56" stroke="#B21231" stroke-width="1.4"/>
+                    <circle cx="300" cy="300" r="22" stroke="#76FF03" stroke-width="1.2" stroke-dasharray="3 3"/>
+                    <!-- Croix centrale X (Mouche) -->
+                    <path d="M292 300H308M300 292V308" stroke="#76FF03" stroke-width="1.5"/>
+                    <!-- Courbes topographiques (Dénivelé Causses de Millau & Volcans du Velay) -->
+                    <path d="M20 480 C 120 430, 180 510, 290 450 C 400 390, 470 440, 580 370" stroke="#FFFFFF" stroke-width="0.7" stroke-dasharray="2 4"/>
+                    <path d="M10 520 C 140 470, 210 540, 320 485 C 430 430, 490 470, 590 410" stroke="#B21231" stroke-width="0.8"/>
+                    <path d="M40 120 C 150 165, 240 90, 360 140 C 460 180, 520 110, 590 150" stroke="#FFFFFF" stroke-width="0.7" stroke-dasharray="2 4"/>
+                </svg>
+            </div>
+
+            <div class="container">
+                <div class="hero-grid">
+
+                    <!-- Colonne 1 à 7 : Typographie monumentale & propos -->
+                    <div class="hero-left reveal-swiss">
+                        <div class="eyebrow">
+                            <span>Édition imprimée, identité de marque &amp; web</span>
+                        </div>
+
+                        <h1 class="hero-type-architecture">
+                            <span>Baptiste</span>
+                            <span>Laffond</span>
+                        </h1>
+
+                        <p class="hero-lead">
+                            Étudiant en 2<sup>e</sup> année de BUT MMI au Puy-en-Velay et archer compétiteur Barebow. Je conçois des publications imprimées, des chartes graphiques et des interfaces web, du premier tracé papier à la fabrication finale.
+                        </p>
+
+                        <div class="hero-actions-row">
+                            <a href="#selection" class="cta-swiss">
+                                <span>Parcourir les projets majeurs</span>
+                                <span class="arrow-circle" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                                </span>
+                            </a>
+                            <a href="#repertoire" class="cta-secondary-swiss">
+                                Consulter l'index des 12 réalisations ↓
+                            </a>
+                            <div class="draw-annotation" style="color:var(--accent); font-size:1.25rem;">
+                                <svg class="draw-annotation-arrow" viewBox="0 0 32 28"><path d="M4 6 C 14 4, 26 8, 26 22 M 20 18 L 26 22 L 28 15"/></svg>
+                                <span>planches &amp; maquettes d'atelier</span>
+                            </div>
+                        </div>
+
+                        <!-- Tableau de fabrication & ancrage -->
+                        <div class="hero-specs-table">
+                            <div class="spec-cell">
+                                <span class="spec-label">Stage conventionné</span>
+                                <span class="spec-value">10 sem. dès le 12 avril 2027</span>
+                            </div>
+                            <div class="spec-cell">
+                                <span class="spec-label">Mobilité</span>
+                                <span class="spec-value">Permis B, véhiculé, ouvert mobilité</span>
+                            </div>
+                            <div class="spec-cell">
+                                <span class="spec-label">Secteurs clés</span>
+                                <span class="spec-value">Millau, Rodez, Le Puy, Clermont</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colonne 8 à 12 : Photographie documentaire & Mascotte Sticker -->
+                    <div class="hero-right reveal-swiss print-proof-frame cartoon-halftone-bg" style="position:relative;">
+                        <!-- Traits de coupe d'imprimeur aux 4 coins -->
+                        <div class="print-crop-marks" aria-hidden="true"></div>
+                        <!-- Scotch papier d'atelier (Masking Tape) -->
+                        <div class="masking-tape top-center" aria-hidden="true"></div>
+
+                        <!-- Badge Starburst Comics style Burger (Stage 2027) -->
+                        <div class="comic-burst-badge" style="position:absolute; top:-22px; right:-18px; z-index:11;" aria-label="Stage disponible avril 2027">
+                            <svg viewBox="0 0 100 100" aria-hidden="true">
+                                <polygon points="50,3 61,20 80,10 77,30 97,35 83,50 97,65 77,70 80,90 61,80 50,97 39,80 20,90 23,70 3,65 17,50 3,35 23,30 20,10 39,20" fill="#FFC107" stroke="#121214" stroke-width="4" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="comic-burst-text">Stage<br>Avril<br>2027</span>
+                        </div>
+
+                        <!-- Flèche Zig-Zag Bleue style Burger en haut à gauche -->
+                        <svg class="cartoon-sticker-float burger-zigzag-accent" style="top:18px; left:-28px; width:56px; height:48px;" viewBox="0 0 64 56" fill="none" aria-hidden="true">
+                            <path d="M58 46 L38 30 L30 38 L14 16 L6 22 L10 6 L26 10 L20 15 L31 28 L39 20 L62 39 Z" fill="#2979FF" stroke="#121214" stroke-width="3.5" stroke-linejoin="round"/>
+                        </svg>
+
+                        <figure class="hero-visual-frame">
+                            <img src="Photo_profil.JPG" alt="Baptiste Laffond au pas de tir à l'arc en compétition" loading="eager">
+                        </figure>
+
+                        <!-- Mascotte Burger Cartoon en Sticker Vinyle Découpé (Die-Cut) -->
+                        <div class="mascot-hero-wrap" title="Cliquez sur la mascotte d'atelier créée par Baptiste !">
+                            <div class="mascot-speech-bubble">Yo ! C'est Baptiste !</div>
+                            <img src="creations/burger-mascotte-web.png" alt="Burger Mascotte Cartoon dessinée par Baptiste Laffond" class="mascot-hero-img diecut-sticker-img zoomable-img">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           3. BANDEAU DE DONNÉES & MÉTRIQUES DE FABRICATION
+           ========================================================================== -->
+        <section class="stats-swiss-strip" aria-label="Données de production">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-numeral">700 ex.</div>
+                        <div class="stat-cartoon-pill">autofinancé à 100%</div>
+                        <div class="stat-label">Tirage imprimé du magazine étudiant <em>Interface</em>, financé par 1 250 € de partenariats démarchés.</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-numeral">
+                            <span class="draw-underline-wrap">
+                                20 pages
+                                <svg class="draw-underline-svg" viewBox="0 0 120 14" fill="none" preserveAspectRatio="none" style="bottom:-3px; height:8px; color:var(--accent-lime);">
+                                    <path d="M2 10 C 30 2, 80 12, 118 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="stat-cartoon-pill lime">maquetté de A à Z</div>
+                        <div class="stat-label"><em>Carquois Mag N°1</em> rédigé, illustré et maquetté en autonomie sous InDesign.</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-numeral">27 logos</div>
+                        <div class="stat-cartoon-pill pink">charte vectorielle</div>
+                        <div class="stat-label">Système d'identité globale décliné pour l'Union Cycliste du Puy-en-Velay.</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-numeral">18 cartes</div>
+                        <div class="stat-cartoon-pill blue">série collection</div>
+                        <div class="stat-label">Série graphique consacrée aux coureurs du Tour de France et à leurs maillots.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           4. SÉLECTION D'ATELIER : 4 GRANDES PLANCHES D'EXPOSITION (ASYMÉTRIQUES)
+           ========================================================================== -->
+        <section class="section-works-exhibition" id="selection">
+            <div class="container">
+
+                <header class="section-head-asymmetric reveal-swiss">
+                    <div>
+                        <div class="eyebrow eyebrow-accent">Sélection d'atelier</div>
+                        <h2>Édition, identités de marque &amp; campagnes</h2>
+                    </div>
+                    <div>
+                        <p>
+                            Quatre réalisations menées de l'esquisse typographique au tirage en atelier ou à la mise en ligne, avec des contraintes réelles de fabrication.
+                        </p>
+                        <div style="margin-top:var(--space-sm);">
+                            <span class="draw-note rotate-left" style="color:var(--accent); font-size:1.35rem;">« De l'ébauche papier au Bon À Tirer »</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- PLANCHE 01 : HAVA ARCHERIE -->
+                <article class="work-spread reveal-swiss">
+                    <div class="work-spread-visual print-proof-frame" style="position:relative; overflow:visible;">
+                        <div class="print-crop-marks" aria-hidden="true"></div>
+                        <div class="masking-tape top-left" aria-hidden="true"></div>
+                        <img src="hava-logo-sable.png" alt="Nouveau logotype Hava Archerie sur fond sable" class="zoomable-img">
+                    </div>
+                    <div class="work-spread-info">
+                        <div class="draw-annotation" style="margin-bottom:var(--space-xs); color:var(--accent);">
+                            <svg class="draw-annotation-arrow" viewBox="0 0 32 28"><path d="M4 6 C 14 4, 26 8, 26 22 M 20 18 L 26 22 L 28 15"/></svg>
+                            <span>Un vrai client, une vraie marque</span>
+                        </div>
+                        <span class="work-folio">01 / 12 Identité de marque &amp; Produit</span>
+                        <h3 class="work-title">Hava Archerie</h3>
+                        <p class="work-desc">
+                            Refonte du logotype de l'enseigne, planche chromatique et série de 5 visuels techniques pour le lancement du Scope T53 2.0, usiné en aluminium 6061. Les livrables ont été remis au client avec le logiciel Palette, qui lui permet de produire ses visuels sans casser la charte.
+                        </p>
+                        <ul class="work-specs-list">
+                            <li><span>Client</span><span>Hava Archerie</span></li>
+                            <li><span>Livrables</span><span>Logotype, charte, 5 visuels produit</span></li>
+                            <li><span>Rôle</span><span>Identité visuelle et direction artistique</span></li>
+                        </ul>
+                        <div>
+                            <a href="hava-archerie.html" class="cta-swiss">
+                                <span>Voir le projet</span>
+                                <span class="arrow-circle" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                                </span>
+                            </a>
+                            <a href="palette.html" class="cta-secondary-swiss">Le logiciel Palette ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PLANCHE 02 : UNION CYCLISTE DU PUY (ASYMÉTRIE INVERSÉE 5 / 7) -->
+                <article class="work-spread reverse reveal-swiss">
+                    <div class="work-spread-visual contain-fit print-proof-frame" style="background:#0b3b27; position:relative; overflow:visible;">
+                        <div class="print-crop-marks" aria-hidden="true"></div>
+                        <div class="masking-tape top-right" aria-hidden="true"></div>
+                        <span class="cartoon-sticker-badge lime" style="position:absolute; top:14px; left:14px; z-index:4;">Adopté par le club</span>
+                        <img src="ucpv-insta-record.png" alt="Post Instagram manifeste de la campagne UCPV : le plus beau des records, c'est de progresser" class="zoomable-img">
+                        <!-- Sticker Cartoon Casquette Cycliste style Burger -->
+                        <svg class="spread-cartoon-sticker" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+                            <path d="M18 52 C18 28, 66 24, 72 48 L76 58 C56 62, 32 62, 14 58 Z" fill="#2979FF" stroke="#121214" stroke-width="4" stroke-linejoin="round"/>
+                            <path d="M36 29 C40 28, 50 28, 54 31 L56 54 C48 56, 40 56, 34 54 Z" fill="#FFFFFF" stroke="#121214" stroke-width="3"/>
+                            <path d="M14 56 C4 58, 4 68, 22 68 C36 68, 44 62, 42 56 Z" fill="#E53935" stroke="#121214" stroke-width="3.5" stroke-linejoin="round"/>
+                            <circle cx="45" cy="24" r="4.5" fill="#FFC107" stroke="#121214" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <div class="work-spread-info">
+                        <div class="draw-annotation lime" style="margin-bottom:var(--space-xs);">
+                            <svg class="draw-annotation-arrow" viewBox="0 0 32 28"><path d="M28 6 C 18 4, 6 8, 6 22 M 12 18 L 6 22 L 4 15"/></svg>
+                            <span>Campagne 360° &amp; 27 logos</span>
+                        </div>
+                        <span class="work-folio">02 / 12 Campagne 360° &amp; RSE</span>
+                        <h3 class="work-title">Union Cycliste du Puy (UCPV)</h3>
+                        <p class="work-desc">
+                            Direction artistique de la campagne RSE « Le vrai record » : refonte de l'emblème historique en 27 déclinaisons selon les pôles sportifs, affiches A4 print et web, déclinaisons pour réseaux sociaux et film promotionnel de 30 secondes.
+                        </p>
+                        <ul class="work-specs-list">
+                            <li><span>Cadre</span><span>SAÉ 302 en BUT MMI</span></li>
+                            <li><span>Livrables</span><span>27 logos, affiches print &amp; film 30s</span></li>
+                            <li><span>Rôle</span><span>Direction artistique &amp; Identité</span></li>
+                            <li><span>Impact</span><span>Adoption officielle par le club</span></li>
+                        </ul>
+                        <div>
+                            <a href="ucpv.html" class="cta-swiss">
+                                <span>Consulter l'étude de cas</span>
+                                <span class="arrow-circle" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PLANCHE 03 : ARCHERS DU VELAY (7 / 5) -->
+                <article class="work-spread reveal-swiss">
+                    <div class="work-spread-visual contain-fit print-proof-frame" style="background:var(--paper-surface); position:relative; overflow:visible;">
+                        <div class="print-crop-marks" aria-hidden="true"></div>
+                        <div class="masking-tape top-left" aria-hidden="true"></div>
+                        <span class="cartoon-sticker-badge pink" style="position:absolute; top:14px; right:14px; z-index:4;">Charte 6 planches</span>
+                        <img src="archers-velay-presentation.png" alt="Présentation de la charte Archers du Velay" class="zoomable-img">
+                        <!-- Sticker Cartoon Feutre Posca / Vector Pen style Burger -->
+                        <svg class="spread-cartoon-sticker" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+                            <g transform="rotate(-28 45 45)">
+                                <rect x="33" y="16" width="24" height="46" rx="5" fill="#FFC107" stroke="#121214" stroke-width="4"/>
+                                <rect x="33" y="28" width="24" height="16" fill="#FF3388" stroke="#121214" stroke-width="3.5"/>
+                                <polygon points="36,62 54,62 48,74 42,74" fill="#FFFFFF" stroke="#121214" stroke-width="3.5" stroke-linejoin="round"/>
+                                <polygon points="42,74 48,74 45,82" fill="#76FF03" stroke="#121214" stroke-width="3" stroke-linejoin="round"/>
+                                <rect x="37" y="9" width="16" height="8" rx="2" fill="#2979FF" stroke="#121214" stroke-width="3.5"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="work-spread-info">
+                        <div class="draw-annotation pink" style="margin-bottom:var(--space-xs);">
+                            <svg class="draw-annotation-arrow" viewBox="0 0 32 28"><path d="M4 6 C 14 4, 26 8, 26 22 M 20 18 L 26 22 L 28 15"/></svg>
+                            <span>Refonte vectorielle du blason historique</span>
+                        </div>
+                        <span class="work-folio">03 / 12 Identité visuelle &amp; Charte</span>
+                        <h3 class="work-title">1<sup>re</sup> Cie des Archers du Velay</h3>
+                        <p class="work-desc">
+                            Modernisation du blason historique du club du Puy-en-Velay : intégration de la coquille Saint-Jacques et des reliefs volcaniques dans un tracé vectoriel rigoureux, suivi de la rédaction d'une charte graphique de 6 planches normées pour les supports maillots,
+                            cibles et fanions.
+                        </p>
+                        <ul class="work-specs-list">
+                            <li><span>Client</span><span>1re Compagnie des Archers du Velay</span></li>
+                            <li><span>Livrables</span><span>Blason vectoriel &amp; Charte 6 planches</span></li>
+                            <li><span>Projet lié</span><span>Hava Archerie (Logotype &amp; Scope T53)</span></li>
+                            <li><span>Outils</span><span>Adobe Illustrator, InDesign</span></li>
+                        </ul>
+                        <div style="display:flex; gap:var(--space-md); flex-wrap:wrap; align-items:center;">
+                            <a href="archers-du-velay.html" class="cta-swiss">
+                                <span>Voir la charte graphique</span>
+                                <span class="arrow-circle" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PLANCHE 04 : CARQUOIS MAG N°1 (7 / 5) -->
+                <article class="work-spread reverse reveal-swiss">
+                    <div class="work-spread-visual print-proof-frame magazine-crease-overlay" style="position:relative; overflow:visible;">
+                        <div class="print-crop-marks" aria-hidden="true"></div>
+                        <div class="masking-tape top-left" aria-hidden="true"></div>
+                        <span class="cartoon-sticker-badge gold" style="position:absolute; top:14px; right:14px; z-index:4;">100% autonome sur InDesign</span>
+                        <img src="carquois-mag-p1.png" alt="Couverture de Carquois Mag N°1" class="zoomable-img">
+                        <!-- Sticker Cartoon Cible & Flèche style Burger -->
+                        <svg class="spread-cartoon-sticker" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+                            <circle cx="42" cy="48" r="32" fill="#FFFFFF" stroke="#121214" stroke-width="4"/>
+                            <circle cx="42" cy="48" r="23" fill="#2979FF" stroke="#121214" stroke-width="3"/>
+                            <circle cx="42" cy="48" r="14" fill="#E53935" stroke="#121214" stroke-width="3"/>
+                            <circle cx="42" cy="48" r="6" fill="#FFC107" stroke="#121214" stroke-width="2.5"/>
+                            <!-- Flèche cartoon plantée -->
+                            <path d="M78 12 L45 45" stroke="#121214" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M78 12 L45 45" stroke="#76FF03" stroke-width="3" stroke-linecap="round"/>
+                            <polygon points="72,6 84,8 78,20 74,14" fill="#FFC107" stroke="#121214" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M36 39 L40 43 M47 50 L51 54" stroke="#121214" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="work-spread-info">
+                        <div class="draw-annotation" style="margin-bottom:var(--space-xs); color:var(--accent);">
+                            <svg class="draw-annotation-arrow" viewBox="0 0 32 28"><path d="M4 6 C 14 4, 26 8, 26 22 M 20 18 L 26 22 L 28 15"/></svg>
+                            <span>Tirage offset 20 pages A4</span>
+                        </div>
+                        <span class="work-folio">04 / 12 Édition imprimée &amp; Presse</span>
+                        <h3 class="work-title">Carquois Mag N°1</h3>
+                        <p class="work-desc">
+                            Création intégrale d'un magazine spécialisé de 20 pages sur le tir à l'arc. Définition du chemin de fer, rédaction des articles techniques, schémas vectoriels de réglage du Barebow, création de fausses réclames d'époque et maquette complète sous Adobe
+                            InDesign.
+                        </p>
+                        <ul class="work-specs-list">
+                            <li><span>Format</span><span>A4 (210 × 297 mm), 20 pages CMJN</span></li>
+                            <li><span>Typographies</span><span>Didone &amp; Néo-Grotesque</span></li>
+                            <li><span>Outils</span><span>InDesign, Illustrator, Photoshop</span></li>
+                            <li><span>Rôle</span><span>Conception, Rédaction &amp; PAO</span></li>
+                        </ul>
+                        <div>
+                            <a href="carquois_mag-1.html" class="cta-swiss">
+                                <span>Feuilleter l'édition complète</span>
+                                <span class="arrow-circle" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           5. RÉPERTOIRE ÉDITORIAL COMPLET DES 11 PROJETS (TABLE SUISSE)
+           ========================================================================== -->
+        <section class="section-archive-table" id="repertoire">
+            <div class="container">
+
+                <header class="section-head-asymmetric reveal-swiss">
+                    <div>
+                        <div class="eyebrow eyebrow-accent">Archive &amp; Monographie</div>
+                        <h2>Répertoire complet des 12 réalisations</h2>
+                    </div>
+                    <div>
+                        <p>
+                            Classement typographique de l'ensemble de mes travaux universitaires (BUT MMI) et réalisations d'atelier personnel. Cliquez sur une ligne pour ouvrir l'étude détaillée.
+                        </p>
+                        <div class="draw-annotation lime" style="margin-top:var(--space-xs); font-size:1.25rem;">
+                            <svg class="draw-annotation-arrow" viewBox="0 0 32 28"><path d="M4 6 C 14 4, 26 8, 26 22 M 20 18 L 26 22 L 28 15"/></svg>
+                            <span>Cliquez sur une ligne pour ouvrir l'étude détaillée</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="archive-filter-bar reveal-swiss" role="group" aria-label="Filtrer par discipline">
+                    <button type="button" class="filter-chip active" data-filter="all">Toutes les réalisations (12)</button>
+                    <button type="button" class="filter-chip" data-filter="print">Édition &amp; Presse (03)</button>
+                    <button type="button" class="filter-chip" data-filter="branding">Identités &amp; Chartes (03)</button>
+                    <button type="button" class="filter-chip" data-filter="campaign">Campagnes 360° (02)</button>
+                    <button type="button" class="filter-chip" data-filter="digital">Digital, Motion &amp; Photo (04)</button>
+                </div>
+
+                <div class="swiss-table-wrap reveal-swiss">
+                    <table class="swiss-table">
+                        <thead>
+                            <tr>
+                                <th>Aperçu</th>
+                                <th style="width: 80px;">Réf.</th>
+                                <th>Titre du projet</th>
+                                <th>Discipline</th>
+                                <th>Format &amp; Spécifications</th>
+                                <th>Chiffre clé</th>
+                                <th style="width: 100px;">Année</th>
+                                <th style="width: 120px; text-align: right;">Étude</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 01 -->
+                            <tr class="project-row" data-category="branding" data-href="hava-archerie.html">
+                                <td class="project-row-thumb"><img src="miniatures/06-hava.webp" alt="Visuel Hava Archerie" width="640" height="400" loading="lazy" decoding="async"></td>
+                                <td class="project-row-num">01 / 12</td>
+                                <td class="project-row-name">Hava Archerie</td>
+                                <td class="project-row-cat">Branding &amp; Produit</td>
+                                <td class="project-row-details">Nouveau logotype, planche chromatique et visuels Scope T53</td>
+                                <td class="project-row-figure"><strong>5</strong><span>visuels produit</span></td>
+                                <td>2026</td>
+                                <td style="text-align: right;"><span class="project-row-cta">Ouvrir ↗</span></td>
+                            </tr>
+                            <!-- 02 -->
+                            <tr class="project-row" data-category="campaign" data-href="ucpv.html">
+                                <td class="project-row-thumb"><img src="miniatures/02-ucpv.webp" alt="Affiche web de la campagne UCPV" width="640" height="400" loading="lazy" decoding="async"></td>
+                                <td class="project-row-num">02 / 12</td>
+                                <td class="project-row-name">Union Cycliste du Puy (UCPV) <span class="handwritten-tag lime sm">campagne 360°</span></td>
+                                <td class="project-row-cat">Campagne 360° &amp; RSE</td>
+                                <td class="project-row-details">Campagne « Le vrai record », 27 logos, affiches A4, spot 30s</td>
+                                <td class="project-row-figure"><strong>27</strong><span>logos</span></td>
+                                <td>2026</td>
+                                <td style="text-align: right;"><span class="project-row-cta">Ouvrir ↗</span></td>
+                            </tr>
+                            <!-- 03 -->
+                            <tr class="project-row" data-category="branding" data-href="archers-du-velay.html">
+                                <td class="project-row-thumb"><img src="miniatures/04-archers.webp" alt="Nouveau blason des Archers du Velay" width="640" height="400" loading="lazy" decoding="async"></td>
+                                <td class="project-row-num">03 / 12</td>
+                                <td class="project-row-name">1<sup>re</sup> Cie des Archers du Velay <span class="handwritten-tag pink sm">charte 6 pl.</span></td>
+                                <td class="project-row-cat">Identité visuelle &amp; Charte</td>
+                                <td class="project-row-details">Modernisation du blason vectoriel &amp; charte de 6 planches</td>
+                                <td class="project-row-figure"><strong>6</strong><span>planches de charte</span></td>
+                                <td>2025</td>
+                                <td style="text-align: right;"><span class="project-row-cta">Ouvrir ↗</span></td>
+                            </tr>
+                            <!-- 04 -->
+                            <tr class="project-row" data-category="print" data-href="carquois_mag-1.html">
+                                <td class="project-row-thumb"><img src="miniatures/01-carquois.webp" alt="Couverture de Carquois Mag N°1" width="640" height="400" loading="lazy" decoding="async"></td>
+                                <td class="project-row-num">04 / 12</td>
+                                <td class="project-row-name">Carquois Mag N°1 <span class="handwritten-tag sm">favori atelier</span></td>
+                                <td class="project-row-cat">Édition imprimée &amp; Presse</td>
+                                <td class="project-row-details">Magazine A4, 20 pages, InDesign, infographies techniques</td>
+                                <td class="project-row-figure"><strong>20</strong><span>pages</span></td>
+                                <td>2026</td>
+                                <td style="text-align: right;"><span class="project-row-cta">Ouvrir ↗</span></td>
+                            </tr>
+                            <!-- 05 -->
+                            <tr class="project-row" data-category="print" data-href="mag-interface.html">
+                                <td class="project-row-thumb"><img src="miniatures/03-interface.webp" alt="Couverture du magazine Interface" width="640" height="400" loading="lazy" decoding="async"></td>
+                                <td class="project-row-num">05 / 12</td>
+                                <td class="project-row-name">Magazine Interface <span class="handwritten-tag yellow sm">700 ex. distribués</span></td>
+                                <td class="project-row-cat">Presse imprimée &amp; Gestion</td>
+                                <td class="project-row-details">Chef de projet, tirage à 700 exemplaires, 1 250 € sponsors</td>
+                                <td class="project-row-figure"><strong>700</strong><span>exemplaires</span></td>
+                                <td>2025</td>
+                                <td style="text-align: right;"><span class="project-row-cta">Ouvrir ↗</span></td>
+                            </tr>
+                            <!-- 06 -->
+                            <tr class="project-row" data-category="digital" data-href="FlechOptim.html">
+                                <td class="project-row-thumb"><img src="miniatures/07-flechoptim.webp" alt="Interface de FlèchOptim" width="640" height="400" loading="lazy" decoding="async"></td>
+                                <td class="project-row-num">06 / 12</td>
+                                <td class="project-row-name">FlèchOptim <span class="handwritten-tag sm">calculateur web</span></td>
+                                <td class="project-row-cat">Développement Front-End</td>
+                                <td class="project-row-details">Calculateur de spine interactif et comparateur de tubes</td>
+                                <td class="project-row-figure"><strong>v1.0</strong><span>design system</span></td>
+                                <td>2026</td>
+                                <td style="text-align: right;"><span class="project-row-cta">Ouvrir ↗</span></td>
+                            </tr>
+                            <!-- 07 -->
+                            <tr class="project-row" data-category="digital" data-href="palette.html">
+                                <td class="project-row-thumb"><img src="miniatures/12-palette.webp" alt="Palette, logiciel de création de visuels de marque" width="640" height="400" loading="lazy" decoding="async"></td>
+                                <td class="project-row-num">07 / 12</td>
+                                <td class="project-row-name">Palette <span class="handwritten-tag sm">logiciel de bureau</span></td>
+                                <td class="project-row-cat">Développement &amp; Outil métier</td>
+                                <td class="project-row-details">Modèles InDesign, charte verrouillée, création et montage vidéo</td>
+                                <td class="project-row-figure"><strong>v1.9</strong><span>Windows et Mac</span></td>
+                                <td>2026</td>
+                                <td style="text-align: right;"><span class="project-row-cta">Ouvrir ↗</span></td>
+                            </tr>
+                            <!-- 08 -->
+                            <tr class="project-row" data-category="campaign" data-href="lacoste_project.html">
+                                <td class="project-row-thumb"><img src="miniatures/05-lacoste.webp" alt="Affiche Lacoste Goliath" width="640" height="400" loading="lazy" decoding="async"></td>
+                                <td class="project-row-num">08 / 12</td>
+                                <td class="project-row-name">Lacoste Goliath</td>
+                                <td class="project-row-cat">Direction artistique &amp; VFX</td>
+                                <td class="project-row-details">Affiche publicitaire print, tournage vidéo avec VFX &amp; WordPress</td>
+                                <td class="project-row-figure"><strong>20 000 €</strong><span>budget web simulé</span></td>
+                                <td>2024</td>
+                                <td style="text-align: right;"><span class="project-row-cta">Ouvrir ↗</span></td>
+                            </tr>
+                            <!-- 09 -->
+                            <tr class="project-row" data-category="digital" data-href="motion-storyboard.html">
+                                <td class="project-row-thumb"><img src="miniatures/08-motion.webp" alt="Animation After Effects, phénix en parallaxe" width="640" height="400" loading="lazy" decoding="async"></td>
+                                <td class="project-row-num">09 / 12</td>
+                                <td class="project-row-name">After Effects &amp; Storyboard</td>
+                                <td class="project-row-cat">Motion Design &amp; Pré-prod</td>
+                                <td class="project-row-details">Dossier de storyboard 14 plans (6 p.), parallaxe 2.5D et reels</td>
+                                <td class="project-row-figure"><strong>14</strong><span>plans de storyboard</span></td>
+                                <td>2025</td>
+                                <td style="text-align: right;"><span class="project-row-cta">Ouvrir ↗</span></td>
+                            </tr>
+                            <!-- 10 -->
+                            <tr class="project-row" data-category="branding" data-href="tour-de-france.html">
+                                <td class="project-row-thumb"><img src="miniatures/09-tdf.webp" alt="Tour de France, peloton" width="640" height="400" loading="lazy" decoding="async"></td>
+                                <td class="project-row-num">10 / 12</td>
+                                <td class="project-row-name">Tour de France (18 affiches) <span class="handwritten-tag yellow sm">série print</span></td>
+                                <td class="project-row-cat">Série graphique</td>
+                                <td class="project-row-details">Collection de 18 compositions graphiques inspirées des maillots</td>
+                                <td class="project-row-figure"><strong>18</strong><span>affiches</span></td>
+                                <td>2024</td>
+                                <td style="text-align: right;"><span class="project-row-cta">Ouvrir ↗</span></td>
+                            </tr>
+                            <!-- 11 -->
+                            <tr class="project-row" data-category="digital" data-href="rallye-cardabelles.html">
+                                <td class="project-row-thumb"><img src="miniatures/10-rallye.webp" alt="Voiture en spéciale au Rallye des Cardabelles" width="640" height="400" loading="lazy" decoding="async"></td>
+                                <td class="project-row-num">11 / 12</td>
+                                <td class="project-row-name">Rallye des Cardabelles</td>
+                                <td class="project-row-cat">Photographie documentaire</td>
+                                <td class="project-row-details">Reportage photo de 12 clichés au bord des spéciales sur terre</td>
+                                <td class="project-row-figure"><strong>12</strong><span>clichés</span></td>
+                                <td>2024</td>
+                                <td style="text-align: right;"><span class="project-row-cta">Ouvrir ↗</span></td>
+                            </tr>
+                            <!-- 12 -->
+                            <tr class="project-row" data-category="print" data-href="creation.html">
+                                <td class="project-row-thumb"><img src="miniatures/11-carnets.webp" alt="Burger Mascotte Street Cartoon" width="640" height="400" loading="lazy" decoding="async"></td>
+                                <td class="project-row-num">12 / 12</td>
+                                <td class="project-row-name">Carnets &amp; Explorations <span class="handwritten-tag lime sm">croquis &amp; encres</span></td>
+                                <td class="project-row-cat">Dessin &amp; Arts visuels</td>
+                                <td class="project-row-details">Dessins d'observation au crayon, études anatomiques et lumière</td>
+                                <td class="project-row-figure"><strong>A4 &amp; A3</strong><span>planches et croquis</span></td>
+                                <td>2025</td>
+                                <td style="text-align: right;"><span class="project-row-cta">Ouvrir ↗</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           5B. ATELIER D'ILLUSTRATION & CHARACTER DESIGN (L'EFFIGIE CARTOON DE BAPTISTE)
+           ========================================================================== -->
+        <section class="section-illustration-cartoon" id="illustration">
+            <div class="container">
+                <div class="section-head-asymmetric reveal-swiss">
+                    <div>
+                        <div class="eyebrow"><span class="eyebrow-accent">Atelier et création personnelle</span></div>
+                        <h2>Illustration, character design et dessin</h2>
+                    </div>
+                    <div>
+                        <p>
+                            À côté des grilles éditoriales, je dessine : character design vectoriel, dessin traditionnel, mascottes, peinture sur partitions et carnets de roughs.
+                        </p>
+                        <div style="margin-top:var(--space-sm);">
+                            <span class="draw-note rotate-left" style="color:var(--accent-pink); font-size:1.25rem;">« Du papier millimétré aux sneakers cartoon »</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="illustration-asymmetric-grid">
+                    <!-- COLONNE GAUCHE (7) : LA MASCOTTE BURGER OFFICIELLE EN STICKER VINYLE -->
+                    <div class="illustration-card-feature reveal-swiss print-proof-frame cartoon-halftone-bg" style="overflow:visible;">
+                        <div class="print-crop-marks" aria-hidden="true"></div>
+                        <div class="masking-tape top-center" aria-hidden="true"></div>
+                        <div style="position:absolute; top:var(--space-md); left:var(--space-md); z-index:2;" class="cartoon-sticker-badge gold">
+                            Mascotte d'Atelier
+                        </div>
+                        <!-- Étoiles & étincelles street-cartoon style Burger -->
+                        <svg class="cartoon-sticker-float" style="top:14px; right:16px; width:42px; height:42px;" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <path d="M24 4 L28 18 L42 22 L28 26 L24 40 L20 26 L6 22 L20 18 Z" fill="#76FF03" stroke="#121214" stroke-width="3.5" stroke-linejoin="round"/>
+                        </svg>
+                        <img src="creations/burger-mascotte-web.png" alt="Burger Mascotte Street Cartoon par Baptiste Laffond" class="feature-mascot-img diecut-sticker-img zoomable-img">
+                        <div style="width:100%; border-top:1px solid var(--rule); padding-top:var(--space-md); margin-top:var(--space-lg); display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:var(--space-xs);">
+                            <div>
+                                <strong style="text-transform:uppercase; font-size:1rem; letter-spacing:-0.02em; color:var(--ink);">Burger Mascotte, Character Design</strong>
+                                <div style="font-size:var(--text-xs); color:var(--ink-secondary); margin-top:2px;">Illustration vectorielle originale sur Adobe Illustrator</div>
+                                <div class="draw-annotation lime" style="margin-top:var(--space-xs); font-size:1.15rem;">
+                                    <svg class="draw-annotation-arrow" viewBox="0 0 32 28"><path d="M4 6 C 14 4, 26 8, 26 22 M 20 18 L 26 22 L 28 15"/></svg>
+                                    <span>Casquette skull, lunettes aviateur &amp; sneakers montantes</span>
+                                </div>
+                            </div>
+                            <span style="font-family:var(--font-mono); font-size:var(--text-xs); color:var(--accent);">5632 × 5168 px</span>
+                        </div>
+                    </div>
+
+                    <!-- COLONNE DROITE (5) : MINI-GALERIE DES CROQUIS & PEINTURES SCOTCHÉES SUR LE TAPIS -->
+                    <div class="illustration-mini-gallery">
+                        <!-- OEUVRE 01 : EYE OF THE TIGER -->
+                        <div class="illustration-mini-card reveal-swiss">
+                            <div class="masking-tape top-center" aria-hidden="true"></div>
+                            <div class="illustration-mini-media">
+                                <span class="cartoon-sticker-badge gold" style="position:absolute; top:10px; left:8px; z-index:2; font-size:0.95rem; padding:0.2rem 0.5rem;">Peint sur partition</span>
+                                <img src="creations/eye-of-tiger-partition.jpg" alt="Eye of the Tiger - Peinture sur partition musicale originale par Baptiste Laffond" class="zoomable-img">
+                            </div>
+                            <div class="illustration-mini-caption">
+                                <strong>Eye of the Tiger</strong>
+                                <span>Encre / Partition</span>
+                            </div>
+                        </div>
+
+                        <!-- OEUVRE 02 : CHOPE CARTOON -->
+                        <div class="illustration-mini-card reveal-swiss">
+                            <div class="masking-tape top-center" aria-hidden="true"></div>
+                            <div class="illustration-mini-media">
+                                <span class="cartoon-sticker-badge pink" style="position:absolute; top:10px; left:8px; z-index:2; font-size:0.95rem; padding:0.2rem 0.5rem;">Custom feutre Posca</span>
+                                <img src="creations/cartoon-chope-biere.jpg" alt="Chope Cartoon personnalisée au feutre Posca par Baptiste Laffond" class="zoomable-img">
+                            </div>
+                            <div class="illustration-mini-caption">
+                                <strong>Chope Cartoon</strong>
+                                <span>Feutre Posca</span>
+                            </div>
+                        </div>
+
+                        <!-- OEUVRE 03 : PORTRAIT GRAPHITE -->
+                        <div class="illustration-mini-card reveal-swiss">
+                            <div class="masking-tape top-center" aria-hidden="true"></div>
+                            <div class="illustration-mini-media">
+                                <span class="cartoon-sticker-badge" style="position:absolute; top:10px; left:8px; z-index:2; font-size:0.95rem; padding:0.2rem 0.5rem;">Crayon graphite 2B</span>
+                                <img src="creations/portrait-graphite.jpg" alt="Dessin d'observation au crayon graphite par Baptiste Laffond" class="zoomable-img">
+                            </div>
+                            <div class="illustration-mini-caption">
+                                <strong>Dessin d'observation</strong>
+                                <span>Graphite d'atelier</span>
+                            </div>
+                        </div>
+
+                        <!-- OEUVRE 04 : CROQUIS D'ÉTUDE -->
+                        <div class="illustration-mini-card reveal-swiss">
+                            <div class="masking-tape top-center" aria-hidden="true"></div>
+                            <div class="illustration-mini-media">
+                                <span class="cartoon-sticker-badge lime" style="position:absolute; top:10px; left:8px; z-index:2; font-size:0.95rem; padding:0.2rem 0.5rem;">Line-art tablette</span>
+                                <img src="creations/croquis-chien.jpg" alt="Croquis numérique d'étude animalière par Baptiste Laffond" class="zoomable-img">
+                            </div>
+                            <div class="illustration-mini-caption">
+                                <strong>Croquis de mouvement</strong>
+                                <span>Line art numérique</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           6. BIOGRAPHIE & ATELIER : PARCOURS, MÉTHODE & TERRAIN (5 / 7)
+           ========================================================================== -->
+        <section class="section-biography" id="atelier">
+            <div class="container">
+                <div class="bio-grid">
+
+                    <!-- Colonne 1 à 5 : Portrait photographique, signature & folio -->
+                    <div class="bio-left reveal-swiss">
+                        <figure class="bio-portrait-box print-proof-frame" style="position:relative; overflow:visible;">
+                            <div class="print-crop-marks" aria-hidden="true"></div>
+                            <div class="masking-tape top-left" aria-hidden="true"></div>
+                            <div class="masking-tape top-right" aria-hidden="true"></div>
+                            <img src="photo-cv.jpg" alt="Portrait de Baptiste Laffond">
+                            <figcaption class="bio-portrait-meta">
+                                <strong>Baptiste Laffond</strong>
+                                <span>Étudiant MMI 2, Millau / Le Puy</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <!-- Colonne 6 à 12 : Récit du parcours & table des compétences -->
+                    <div class="bio-narrative reveal-swiss">
+                        <div class="eyebrow eyebrow-accent">Démarche et rigueur</div>
+                        <h2>Du dessin d'observation au fichier prêt pour l'imprimeur</h2>
+                        <div class="draw-annotation" style="margin-bottom:var(--space-md); color:var(--accent); font-size:1.25rem;">
+                            <svg class="draw-annotation-arrow" viewBox="0 0 32 28"><path d="M4 6 C 14 4, 26 8, 26 22 M 20 18 L 26 22 L 28 15"/></svg>
+                            <span>Presse et dessin</span>
+                        </div>
+
+                        <div class="bio-text-columns">
+                            <p>
+                                Après un Baccalauréat STI2D au lycée Alexis Monteil à Rodez en 2024, j'ai rejoint le BUT Métiers du Multimédia et de l'Internet à l'IUT Clermont-Auvergne (site du Puy-en-Velay). J'y travaille un design graphique concret : la mise en page, les grilles modulaires et le choix du papier passent avant les effets.
+                            </p>
+                            <p>
+                                En parallèle de mes études, je pratique le tir à l'arc en compétition (Barebow) et le cyclisme sur route. Ces deux pratiques m'ont appris la précision du geste et la régularité dans l'effort, ce qui me sert pour concevoir des identités et des maquettes éditoriales.
+                            </p>
+                        </div>
+
+                        <!-- Table des compétences hairline -->
+                        <div style="margin-top:var(--space-md); margin-bottom:var(--space-xs);">
+                            <span class="draw-note rotate-right" style="color:var(--accent-lime); font-size:1.2rem;">← Outils utilisés en atelier</span>
+                        </div>
+                        <div class="skills-table-swiss">
+                            <div class="skill-row-item">
+                                <div class="skill-row-title">Édition &amp; Print <span class="handwritten-tag sm" style="margin-left:8px; vertical-align:middle;">expert PAO</span></div>
+                                <div class="skill-row-desc">Adobe InDesign (grilles modulaires, chemins de fer, gabarits), préparation pré-presse CMJN, Adobe Illustrator (tracés vectoriels de précision), Photoshop, croquis préparatoires et storyboarding.</div>
+                            </div>
+                            <div class="skill-row-item">
+                                <div class="skill-row-title">Audiovisuel &amp; Motion <span class="handwritten-tag yellow sm" style="margin-left:8px; vertical-align:middle;">scènes 2.5D</span></div>
+                                <div class="skill-row-desc">Adobe After Effects (scènes 2.5D, animations typographiques, habillage), Adobe Premiere Pro, découpage technique multi-caméras, prise de vue photo documentaire.</div>
+                            </div>
+                            <div class="skill-row-item">
+                                <div class="skill-row-title">Code &amp; Interface <span class="handwritten-tag lime sm" style="margin-left:8px; vertical-align:middle;">CSS Grid &amp; JS pur</span></div>
+                                <div class="skill-row-desc">HTML5 sémantique, CSS3 moderne (CSS Grid, typographie fluide clamp, animations scroll-driven), JavaScript ES6, Figma, intégration responsive et accessibilité WCAG.</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           7. FERMETURE ÉDITORIALE & CONTACT DIRECT
+           ========================================================================== -->
+        <section class="section-contact-swiss" id="contact">
+            <div class="container">
+                <div class="contact-layout reveal-swiss">
+
+                    <div class="contact-main-call" style="position:relative;">
+                        <div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+                            <div class="eyebrow eyebrow-accent" style="margin-bottom:0;">Recherche de stage</div>
+                            <svg class="burger-zigzag-accent" style="width:42px; height:24px;" viewBox="0 0 56 32" fill="none" aria-hidden="true">
+                                <path d="M4 24 L20 12 L26 20 L44 6 L40 2 L54 4 L50 18 L46 13 L25 27 L19 19 L6 28 Z" fill="#E53935" stroke="#121214" stroke-width="3" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h2>Me contacter.</h2>
+                        <p class="contact-sub">
+                            Stage conventionné de 10 semaines, disponible à partir du 12 avril 2027. Titulaire du Permis B et véhiculé sur Millau, Rodez, Le Puy-en-Velay, Clermont-Ferrand ou ouvert à la mobilité. Parlons de vos projets en cours.
+                        </p>
+                        <div class="draw-annotation lime" style="margin-top:var(--space-sm); font-size:1.25rem;">
+                            <svg class="draw-annotation-arrow" viewBox="0 0 32 28"><path d="M4 6 C 14 4, 26 8, 26 22 M 20 18 L 26 22 L 28 15"/></svg>
+                            <span>Parlons d'un projet de stage ou d'édition.</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-details-stack">
+                        <a href="mailto:laffondbaptiste47@gmail.com" class="contact-card-link">
+                            <span>laffondbaptiste47@gmail.com</span>
+                            <span style="color:var(--accent);">Écrire un e-mail ↗</span>
+                        </a>
+                        <a href="CV_Baptiste_Laffond.pdf" download="CV_Baptiste_Laffond.pdf" class="contact-card-link">
+                            <span>Télécharger le CV (PDF) <span class="handwritten-tag lime sm" style="margin-left:8px;">direct 1 clic</span></span>
+                            <span style="color:var(--accent);">Télécharger ↓</span>
+                        </a>
+                        <a href="cv-print.html" target="_blank" class="contact-card-link">
+                            <span>CV <span class="handwritten-tag pink sm" style="margin-left:8px;">version interactive imprimable</span></span>
+                            <span style="color:var(--accent);">Consulter / Imprimer ↗</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/baptiste-laffond/" target="_blank" rel="noopener" class="contact-card-link">
+                            <span>Profil LinkedIn</span>
+                            <span style="color:var(--accent);">Consulter le profil ↗</span>
+                        </a>
+                        <a href="https://github.com/Baptiste-archerDev" target="_blank" rel="noopener" class="contact-card-link">
+                            <span>Profil GitHub <span class="handwritten-tag sm" style="margin-left:8px;">code &amp; projets web</span></span>
+                            <span style="color:var(--accent);">Baptiste-archerDev ↗</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+       8. PIED DE PAGE SUISSE & COLOPHON D'IMPRIMEUR
+       ========================================================================== -->
+    <footer class="footer-swiss">
+        <div class="container">
+            <div class="footer-columns-grid">
+                <div class="footer-col">
+                    <div style="display:flex; align-items:center; gap:var(--space-xs); margin-bottom:var(--space-xs);">
+                        <h5 style="margin-bottom:0;">Baptiste Laffond</h5>
+                        <img src="creations/signature_baptiste_red.png" alt="Signature Baptiste" class="baptiste-signature" style="height:26px;">
+                    </div>
+                    <p style="line-height:1.6; max-width:32ch;">
+                        Étudiant en BUT MMI (Métiers du Multimédia et de l'Internet) à l'IUT Clermont-Auvergne, au Puy-en-Velay. Cette formation de trois ans mêle design graphique, communication, développement web et audiovisuel.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h5>Édition &amp; Campagnes</h5>
+                    <ul>
+                        <li><a href="carquois_mag-1.html">Carquois Mag N°1 (20 p.)</a></li>
+                        <li><a href="ucpv.html">UCPV, Le vrai record</a></li>
+                        <li><a href="mag-interface.html">Magazine Interface (700 ex.)</a></li>
+                        <li><a href="lacoste_project.html">Campagne Lacoste Goliath</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Identité &amp; Digital</h5>
+                    <ul>
+                        <li><a href="archers-du-velay.html">Archers du Velay (Charte)</a></li>
+                        <li><a href="hava-archerie.html">Hava Archerie (Branding)</a></li>
+                        <li><a href="FlechOptim.html">FlèchOptim (Outil web)</a></li>
+                        <li><a href="tour-de-france.html">Tour de France (18 affiches)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Réseaux &amp; CV</h5>
+                    <ul>
+                        <li><a href="CV_Baptiste_Laffond.pdf" download="CV_Baptiste_Laffond.pdf">Télécharger le CV (PDF)</a></li>
+                        <li><a href="cv-print.html" target="_blank">CV</a></li>
+                        <li><a href="https://www.linkedin.com/in/baptiste-laffond/" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://github.com/Baptiste-archerDev" target="_blank" rel="noopener">GitHub (Baptiste-archerDev)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <span>© 2026 Baptiste Laffond, tous droits réservés</span>
+                <span class="draw-note rotate-left" style="color:var(--accent); font-size:1.15rem;">Dessiné &amp; maquetté à l'atelier</span>
+                <span>International Typographic Style, encre sur papier</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="portfolio.js?v=3"></script>
+</body>
+
+</html>

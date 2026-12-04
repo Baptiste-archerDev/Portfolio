@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Étude de cas Hava Archerie : refonte du logotype, charte graphique, motion design d'identité, visuels produits du Scope T53 2.0 et supports print, par Baptiste Laffond.">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Hava Archerie : identité et communication produit | Baptiste Laffond">
+    <meta property="og:description" content="Étude de cas Hava Archerie : refonte du logotype, charte graphique, motion design d'identité, visuels produits du Scope T53 2.0 et supports print, par Baptiste Laffond.">
+    <meta property="og:image" content="https://baptiste-archerdev.github.io/Portfolio/hava-scope-t53.jpg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Hava Archerie : identité et communication produit | Baptiste Laffond</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="portfolio-style.css">
+    <link rel="stylesheet" href="da-qk.css?v=7">
+    <style>
+        .hv-motion-grid { display: grid; grid-template-columns: 2.6fr 1fr; gap: 2rem; align-items: start; margin-top: 2rem; }
+        .hv-motion-grid figure { margin: 0; }
+        .hv-motion-grid video { width: 100%; display: block; background: #121212; border: 1px solid var(--rule); }
+        .hv-motion-grid .hv-169 video { aspect-ratio: 16 / 9; }
+        .hv-motion-grid .hv-916 video { aspect-ratio: 9 / 16; }
+        .hv-motion-grid figcaption { margin-top: .8rem; font-size: .9rem; line-height: 1.5; color: var(--ink-muted); }
+        .hv-motion-grid figcaption b { display: block; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em; color: #D95B26; margin-bottom: .2rem; }
+        .hv-pages { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 2rem; }
+        .hv-pages .gallery-card img { aspect-ratio: 1754 / 1241; object-fit: cover; }
+        .hv-print { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; align-items: start; margin-top: 2rem; }
+        .hv-print .gallery-card img { aspect-ratio: auto; }
+        .gallery-card img.zoomable-img { cursor: zoom-in; }
+        @media (max-width: 860px) {
+            .hv-motion-grid, .hv-pages, .hv-print { grid-template-columns: 1fr; }
+            .hv-motion-grid .hv-916 { max-width: 320px; }
+        }
+    </style>
+</head>
+
+<body data-project-charter="Charte Hava Archerie (#D95B26 / #1E2224)">
+    <div class="scroll-progress"></div>
+
+            <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="brand-mark" aria-label="Accueil : Baptiste Laffond">
+                Baptiste Laffond
+                <span class="brand-mark-sub">Millau · Le Puy-en-Velay</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigation principale">
+                <a href="index.html" class="nav-link">← Accueil</a>
+                <a href="index.html#selection" class="nav-link">Sélection</a>
+                <a href="index.html#repertoire" class="nav-link">Répertoire (12)</a>
+                <a href="projets.html" class="nav-link">Catalogue</a>
+                <a href="a-propos.html" class="nav-link">À propos</a>
+                <a href="cv-print.html" target="_blank" class="nav-link">CV</a>
+            </nav>
+
+            <div>
+                <a href="index.html#contact" class="cta-swiss">
+                    <span>Me contacter</span>
+                    <span class="arrow-circle" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="case-hero">
+            <div class="container">
+                <a href="index.html#repertoire" class="case-breadcrumb">← Retour au Dossier 03 · Identités &amp; Chartes</a>
+
+                <div class="case-header-grid">
+                    <div>
+                        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+                            <span class="pill-badge orange">BRANDING &amp; PRODUITS</span>
+                            <span class="pill-badge yellow">PROJET PERSONNEL</span>
+                            <span class="pill-badge green">OPTIQUE TIR À L'ARC</span>
+                        </div>
+                        <h1 class="case-title">Hava Archerie</h1>
+                        <p class="case-lead">
+                            Refonte graphique de l'identité de marque d'une enseigne spécialisée en tir à l'arc : modernisation du logotype, planche de déclinaisons et création des visuels produits pour le lancement du Scope T53 2.0.
+                        </p>
+
+                        <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+                            <a href="#charte-hava" class="btn-primary">Palette &amp; Identité Hava ↓</a>
+                            <a href="#motion-hava" class="btn-secondary">Voir le motion design ↓</a>
+                            <a href="#visuels-scope" class="btn-secondary">Visuels Scope T53 ↓</a>
+                        </div>
+                    </div>
+
+                    <dl class="case-meta-notes">
+                        <div class="meta-sticky blue">
+                            <dt>CADRE</dt>
+                            <dd>Projet personnel · Identité &amp; Produit</dd>
+                        </div>
+                        <div class="meta-sticky pink">
+                            <dt>LIVRABLES</dt>
+                            <dd>Logo, charte graphique, motion design, visuels produits &amp; print</dd>
+                        </div>
+                        <div class="meta-sticky green">
+                            <dt>MATÉRIAUX INSPIRATION</dt>
+                            <dd>Aluminium 6061 usiné &amp; revêtement Cerakote</dd>
+                        </div>
+                        <div class="meta-sticky orange">
+                            <dt>ANNÉE</dt>
+                            <dd>2026</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="case-banner-frame reveal-on-scroll" style="background:#F2ECE6; padding:2.5rem;">
+                    <img src="nouveau-logo.webp" alt="Nouveau logotype Hava Archerie" class="zoomable-img" style="max-height:280px; background:transparent;">
+                </div>
+            </div>
+        </section>
+
+        <!-- NUANCIER & CHARTE HAVA ARCHERIE -->
+        <section class="case-section" id="retour-client">
+            <div class="container">
+                <span class="section-kicker">Retour du client</span>
+                <blockquote style="margin:1rem 0 0; padding:0 0 0 1.5rem; border-left:4px solid var(--accent); max-width:60ch;">
+                    <p style="font-size:clamp(1.6rem,3vw,2.4rem); line-height:1.2; margin:0;">« Le logo claque. »</p>
+                    <footer style="margin-top:1rem;">
+                        Arnaud, gérant de Hava Archerie. Il a trouvé que c'était un très beau travail, qui lui permet d'envisager une nouvelle image de marque.
+                    </footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <section class="case-section bg-white" id="charte-hava">
+            <div class="container">
+                <span class="section-kicker">Direction artistique et codes industriels</span>
+                <h2 class="section-title">Palette Cerakote et géométrie technique</h2>
+                <p style="max-width:72ch;">
+                    Pour accompagner la montée en gamme d'Hava Archerie et le lancement du <em>Scope T53 2.0</em> (usiné en aluminium 6061 en France), l'identité visuelle associe l'Orange Cerakote (#D95B26) du logo aux gris mats anodisés des pièces mécaniques.
+                </p>
+
+                <div class="swatches-grid reveal-on-scroll">
+                    <div class="swatch-card" data-copy-hex="#D95B26">
+                        <div class="swatch-color" style="background:#D95B26;">
+                            <span class="swatch-usage-badge">Signature Marque</span>
+                        </div>
+                        <div class="swatch-body">
+                            <div class="swatch-name">Orange Cerakote</div>
+                            <div class="swatch-hex">#D95B26</div>
+                            <div class="swatch-specs">
+                                RVB : 217, 91, 38<br>
+                                Usage : Logotype HAVA, cerclage optique, bandeaux titres &amp; flèches de cotation.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swatch-card" data-copy-hex="#1E2224">
+                        <div class="swatch-color" style="background:#1E2224;">
+                            <span class="swatch-usage-badge">Fond &amp; Corps Alu</span>
+                        </div>
+                        <div class="swatch-body">
+                            <div class="swatch-name">Noir Carbone Anodisé</div>
+                            <div class="swatch-hex">#1E2224</div>
+                            <div class="swatch-specs">
+                                RVB : 30, 34, 36<br>
+                                Usage : Fonds des fiches techniques Scope T53 2.0 et contraste industriel.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swatch-card" data-copy-hex="#2C3235">
+                        <div class="swatch-color" style="background:#2C3235;">
+                            <span class="swatch-usage-badge">Surfaces Techniques</span>
+                        </div>
+                        <div class="swatch-body">
+                            <div class="swatch-name">Gris Acier 6061</div>
+                            <div class="swatch-hex">#2C3235</div>
+                            <div class="swatch-specs">
+                                RVB : 44, 50, 53<br>
+                                Usage : Dégradés radiaux derrière les rendus 3D du scope et encadrés.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swatch-card" data-copy-hex="#F2ECE6">
+                        <div class="swatch-color" style="background:#F2ECE6;">
+                            <span class="swatch-usage-badge">Fond Clair</span>
+                        </div>
+                        <div class="swatch-body">
+                            <div class="swatch-name">Sable / Pierre Mate</div>
+                            <div class="swatch-hex">#F2ECE6</div>
+                            <div class="swatch-specs">
+                                RVB : 242, 236, 230<br>
+                                Usage : Support clair pour la papeterie et présentation du logotype principal.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AVANT / APRÈS ET DÉCLINAISONS -->
+        <section class="case-section">
+            <div class="container">
+                <span class="section-kicker">01 · Évolution de l'identité</span>
+                <h2 class="section-title">Avant / après et planche de déclinaisons</h2>
+
+                <div class="case-row reveal-on-scroll">
+                    <figure class="l-frame-media">
+                        <img src="Logo Original.webp" alt="Ancien logo Hava Archerie" loading="lazy" style="max-height:240px; width:100%; box-sizing:border-box; object-fit:contain; padding:1.5rem; background:#FFFFFF;">
+                        <figcaption>AVANT : L'ancien logo de l'enseigne</figcaption>
+                    </figure>
+                    <figure class="l-frame-media">
+                        <img src="nouveau-logo.webp" alt="Nouveau logo Hava Archerie" loading="lazy" style="max-height:240px; width:100%; box-sizing:border-box; object-fit:contain; padding:1.5rem; background:#F2ECE6;">
+                        <figcaption>APRÈS : Le nouveau logotype épuré et technique (#D95B26 &amp; #1E2224)</figcaption>
+                    </figure>
+                </div>
+
+                <div style="margin-top:3.5rem;" class="reveal-on-scroll">
+                    <figure class="l-frame-media" style="background:#FFFFFF; max-width:420px; margin:0 auto;">
+                        <img src="test logo.webp" alt="Planche des déclinaisons du logo Hava Archerie" class="zoomable-img" loading="lazy" style="background:#FFFFFF; padding:1rem; max-height:480px; width:auto; max-width:100%; margin:0 auto; display:block; object-fit:contain;">
+                        <figcaption>Planche de recherches et déclinaisons chromatiques (fonds clairs, fonds sombres et formats compacts)</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHARTE GRAPHIQUE -->
+        <section class="case-section bg-white" id="charte-graphique">
+            <div class="container">
+                <span class="section-kicker">02 · Charte graphique</span>
+                <h2 class="section-title">Un guide d'usage complet de la marque</h2>
+                <p style="max-width:72ch;">
+                    La charte rassemble toutes les règles pour que la marque reste cohérente, quel que soit le support : sommaire, versions couleur du logo, zone de protection et taille minimum, palette, univers graphique et applications papeterie, digital et signalétique.
+                </p>
+                <div class="hv-pages reveal-on-scroll">
+                    <figure class="gallery-card"><img src="hava/charte-01.jpg" alt="Couverture de la charte graphique Hava Archerie" class="zoomable-img" loading="lazy"><figcaption>Couverture de la charte</figcaption></figure>
+                    <figure class="gallery-card"><img src="hava/charte-02.jpg" alt="Sommaire de la charte graphique" class="zoomable-img" loading="lazy"><figcaption>Sommaire : 11 chapitres, du préambule aux applications</figcaption></figure>
+                    <figure class="gallery-card"><img src="hava/charte-07.jpg" alt="Versions couleur du logo Hava" class="zoomable-img" loading="lazy"><figcaption>Versions couleur du logo sur fonds blanc, sable, noir et orange</figcaption></figure>
+                    <figure class="gallery-card"><img src="hava/charte-08.jpg" alt="Zone de protection et taille minimum du logo" class="zoomable-img" loading="lazy"><figcaption>Zone de protection et taille minimum</figcaption></figure>
+                    <figure class="gallery-card"><img src="hava/charte-10.jpg" alt="Palette de couleurs de la charte" class="zoomable-img" loading="lazy"><figcaption>Palette de couleurs et répartition conseillée</figcaption></figure>
+                    <figure class="gallery-card"><img src="hava/charte-12.jpg" alt="Univers graphique Hava Archerie" class="zoomable-img" loading="lazy"><figcaption>Univers graphique : coupe diagonale, bandeau titre, citations</figcaption></figure>
+                    <figure class="gallery-card"><img src="hava/charte-13.jpg" alt="Applications papeterie" class="zoomable-img" loading="lazy"><figcaption>Applications papeterie : cartes de visite et papier à en-tête</figcaption></figure>
+                    <figure class="gallery-card"><img src="hava/charte-14.jpg" alt="Applications digital et signalétique" class="zoomable-img" loading="lazy"><figcaption>Applications digital et signalétique</figcaption></figure>
+                </div>
+                <div style="margin-top:2rem;">
+                    <a href="hava/Charte_Graphique_Hava_Archerie_V2.pdf" target="_blank" rel="noopener" class="btn-primary">Ouvrir la charte complète (PDF) →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- MOTION DESIGN -->
+        <section class="case-section bg-dark" id="motion-hava">
+            <div class="container">
+                <span class="section-kicker" style="background:#D95B26; color:#fff;">03 · Motion design</span>
+                <h2 class="section-title">« Votre archerie fait peau neuve »</h2>
+                <p style="max-width:70ch;">
+                    Animation d'identité pour annoncer la nouvelle image de la marque : titrage cinétique, construction animée du logo et couleurs de la charte. Elle est déclinée en deux formats, 16:9 pour YouTube et le site, 9:16 pour les stories et les reels.
+                </p>
+                <div class="hv-motion-grid reveal-on-scroll">
+                    <figure class="hv-169">
+                        <video controls preload="metadata" playsinline poster="hava/poster-16x9.jpg"><source src="hava/motion-identite-16x9.mp4" type="video/mp4"></video>
+                        <figcaption><b>FORMAT 16:9 · 1920 × 1080</b>YouTube, site web et écrans en magasin.</figcaption>
+                    </figure>
+                    <figure class="hv-916">
+                        <video controls preload="metadata" playsinline poster="hava/poster-9x16.jpg"><source src="hava/motion-identite-9x16.mp4" type="video/mp4"></video>
+                        <figcaption><b>FORMAT 9:16 · 1080 × 1920</b>Stories et reels Instagram.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUPPORTS DE COMMUNICATION PRODUIT -->
+        <section class="case-section" id="visuels-scope">
+            <div class="container">
+                <span class="section-kicker">04 · Communication produit</span>
+                <h2 class="section-title">Lancement du Scope T53 2.0 (cliquez pour agrandir)</h2>
+                <p>Carrousel Instagram de 6 visuels techniques pour présenter l'usinage en aluminium 6061, le traitement Cerakote, la lentille 56 mm et le nouveau pin.</p>
+
+                <div class="media-gallery-grid cols-3 reveal-on-scroll">
+                    <figure class="gallery-card"><img src="hava-scope-t53.jpg" alt="Nouveau Scope T53 2.0" class="zoomable-img" loading="lazy"><figcaption>Couverture produit : Nouveau Scope T53 2.0</figcaption></figure>
+                    <figure class="gallery-card"><img src="hava-01-aluminium.jpg" alt="Aluminium 6061 et Cerakote" class="zoomable-img" loading="lazy"><figcaption>01 : Aluminium 6061 &amp; revêtement Cerakote</figcaption></figure>
+                    <figure class="gallery-card"><img src="hava-02-lentille.jpg" alt="Lentille Hava 56mm" class="zoomable-img" loading="lazy"><figcaption>02 : optique de précision, lentille Hava 56 mm</figcaption></figure>
+                    <figure class="gallery-card"><img src="hava/t53-carrousel-4.jpg" alt="Nouveau pin du Scope T53 2.0" class="zoomable-img" loading="lazy"><figcaption>03 : nouveau pin, rainures élargies pour la fibre optique</figcaption></figure>
+                    <figure class="gallery-card"><img src="hava-04-cerclage.jpg" alt="Cerclage 3D" class="zoomable-img" loading="lazy"><figcaption>04 : focus technique, cerclage 3D</figcaption></figure>
+                    <figure class="gallery-card"><img src="hava-03-pack-t53.jpg" alt="Le pack T53 2.0" class="zoomable-img" loading="lazy"><figcaption>Présentation complète du Pack T53 2.0</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRINT -->
+        <section class="case-section bg-white" id="print-hava">
+            <div class="container">
+                <span class="section-kicker">05 · Print &amp; signalétique</span>
+                <h2 class="section-title">Kakémono et carte de visite</h2>
+                <p style="max-width:72ch;">La signature « La précision n'est pas un hasard » passe aussi sur les supports physiques : kakémono pour les salons et le magasin, carte de visite pour le gérant.</p>
+                <div class="hv-print reveal-on-scroll">
+                    <figure class="gallery-card"><img src="hava/kakemono.jpg" alt="Kakémono Hava Archerie" class="zoomable-img" loading="lazy"><figcaption>Kakémono 850 × 2000 mm, gabarit avec zone photo produit ou archer</figcaption></figure>
+                    <figure class="gallery-card"><img src="hava/carte-v2-recto.png" alt="Carte de visite Hava Archerie, recto" class="zoomable-img" loading="lazy"><figcaption>Carte de visite, recto</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <div class="next-project-banner">
+            <div>
+                <span class="section-kicker" style="margin-bottom:0.4rem;">Projet suivant</span>
+                <h3>Motion design After Effects et storyboard</h3>
+            </div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                <a href="motion-storyboard.html" class="btn-primary">Voir Motion &amp; Storyboard →</a>
+                <a href="projets.html" class="btn-secondary">Tous les projets</a>
+            </div>
+        </div>
+    </main>
+    <footer class="footer-swiss">
+        <div class="container">
+            <div class="footer-columns-grid">
+                <div class="footer-col">
+                    <div style="display:flex; align-items:center; gap:var(--space-xs); margin-bottom:var(--space-xs);">
+                        <h5 style="margin-bottom:0;">Baptiste Laffond</h5>
+                        <img src="creations/signature_baptiste_red.png" alt="Signature Baptiste" class="baptiste-signature" style="height:26px;">
+                    </div>
+                    <p style="line-height:1.6; max-width:32ch;">
+                        Étudiant en BUT MMI (Métiers du Multimédia et de l'Internet) à l'IUT Clermont-Auvergne, au Puy-en-Velay. Cette formation de trois ans mêle design graphique, communication, développement web et audiovisuel.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h5>Édition &amp; Campagnes</h5>
+                    <ul>
+                        <li><a href="carquois_mag-1.html">Carquois Mag N°1 (20 p.)</a></li>
+                        <li><a href="ucpv.html">UCPV, Le vrai record</a></li>
+                        <li><a href="mag-interface.html">Magazine Interface (700 ex.)</a></li>
+                        <li><a href="lacoste_project.html">Campagne Lacoste Goliath</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Identité &amp; Digital</h5>
+                    <ul>
+                        <li><a href="archers-du-velay.html">Archers du Velay (Charte)</a></li>
+                        <li><a href="hava-archerie.html">Hava Archerie (Branding)</a></li>
+                        <li><a href="FlechOptim.html">FlèchOptim (Outil web)</a></li>
+                        <li><a href="tour-de-france.html">Tour de France (18 affiches)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Réseaux &amp; CV</h5>
+                    <ul>
+                        <li><a href="mailto:laffondbaptiste47@gmail.com">laffondbaptiste47@gmail.com</a></li>
+                        <li><a href="CV_Baptiste_Laffond.pdf" download="CV_Baptiste_Laffond.pdf">Télécharger le CV (PDF)</a></li>
+                        <li><a href="cv-print.html" target="_blank">CV</a></li>
+                        <li><a href="https://www.linkedin.com/in/baptiste-laffond/" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://github.com/Baptiste-archerDev" target="_blank" rel="noopener">GitHub (Baptiste-archerDev)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <span>© 2026 Baptiste Laffond, tous droits réservés</span>
+                <a href="index.html" style="color:var(--ink); font-weight:600;">← Retour à l'accueil</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="portfolio.js?v=3"></script>
+</body>
+
+</html>
